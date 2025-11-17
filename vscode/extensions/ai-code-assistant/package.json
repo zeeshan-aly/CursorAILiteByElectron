@@ -1,0 +1,142 @@
+{
+  "name": "ai-code-assistant",
+  "displayName": "AI Code Assistant",
+  "description": "AI-powered code editing with local LLM integration",
+  "publisher": "vscode",
+  "license": "MIT",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.30.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:ai.editWithLLM",
+    "onCommand:ai.editWithCustomPrompt"
+  ],
+  "main": "./out/extension",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ai.editWithLLM",
+        "title": "AI: Edit with LLM",
+        "category": "AI",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "ai.editWithCustomPrompt",
+        "title": "AI: Edit with Custom Prompt",
+        "category": "AI",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "ai.testBackend",
+        "title": "AI: Test Backend Connection",
+        "category": "AI",
+        "icon": "$(debug-console)"
+      },
+      {
+        "command": "ai.toggleInlineCompletions",
+        "title": "AI: Toggle Inline Completions",
+        "category": "AI",
+        "icon": "$(symbol-method)"
+      },
+      {
+        "command": "ai.toggleChatPanel",
+        "title": "AI: Toggle Chat Panel",
+        "category": "AI",
+        "icon": "$(comment)"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "ai.chatPanel",
+          "name": "AI Chat",
+          "when": "ai.enableChatPanel"
+        }
+      ]
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "ai.editWithLLM",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "ai.editWithCustomPrompt",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "ai.testBackend"
+        },
+        {
+          "command": "ai.toggleInlineCompletions"
+        },
+        {
+          "command": "ai.toggleChatPanel"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "ai.editWithLLM",
+          "when": "editorHasSelection",
+          "group": "ai"
+        },
+        {
+          "command": "ai.editWithCustomPrompt",
+          "when": "editorHasSelection",
+          "group": "ai"
+        }
+      ]
+    },
+    "configuration": [
+      {
+        "title": "AI Code Assistant",
+        "properties": {
+          "ai.backendUrl": {
+            "type": "string",
+            "default": "http://localhost:8000",
+            "description": "URL of the AI backend server"
+          },
+          "ai.defaultPrompt": {
+            "type": "string",
+            "default": "Refactor this code to improve readability and maintainability",
+            "description": "Default prompt to use when editing code"
+          },
+          "ai.timeout": {
+            "type": "number",
+            "default": 30000,
+            "description": "Timeout for AI requests in milliseconds"
+          },
+          "ai.enableInlineCompletions": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enable AI-powered inline completions"
+          },
+          "ai.enableChatPanel": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enable the AI chat panel"
+          },
+          "ai.completionDebounceMs": {
+            "type": "number",
+            "default": 500,
+            "description": "Debounce time for inline completions in milliseconds"
+          }
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "22.x",
+    "@types/vscode": "^1.30.0",
+    "typescript": "^5.0.0"
+  }
+}
